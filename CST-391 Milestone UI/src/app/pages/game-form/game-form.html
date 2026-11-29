@@ -1,0 +1,86 @@
+<div class="container mt-4">
+  <h1>{{ isEditMode ? 'Edit Game' : 'Add a Game' }}</h1>
+
+  <form [formGroup]="gameForm" (ngSubmit)="onSubmit()">
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input
+        id="title"
+        type="text"
+        class="form-control"
+        formControlName="title">
+    </div>
+
+    <div class="mb-3">
+      <label for="platform" class="form-label">Platform</label>
+      <input
+        id="platform"
+        type="text"
+        class="form-control"
+        formControlName="platform">
+    </div>
+
+    <div class="mb-3">
+      <label for="genre" class="form-label">Genre</label>
+      <input
+        id="genre"
+        type="text"
+        class="form-control"
+        formControlName="genre">
+    </div>
+
+    <div class="mb-3">
+      <label for="release_year" class="form-label">Release Year</label>
+      <input
+        id="release_year"
+        type="number"
+        class="form-control"
+        formControlName="release_year">
+    </div>
+
+    <div class="mb-3">
+      <label for="purchase_price" class="form-label">Purchase Price</label>
+      <input
+        id="purchase_price"
+        type="number"
+        step="0.01"
+        min="0"
+        class="form-control"
+        formControlName="purchase_price">
+    </div>
+
+    <div class="mb-3">
+      <label for="date_added" class="form-label">Date Added</label>
+      <input
+        id="date_added"
+        type="date"
+        class="form-control"
+        formControlName="date_added">
+    </div>
+
+    <div class="form-check mb-3">
+      <input
+        id="completed"
+        type="checkbox"
+        class="form-check-input"
+        formControlName="completed">
+      <label for="completed" class="form-check-label">
+        Completed
+      </label>
+    </div>
+
+    @if (errorMessage) {
+      <p class="text-danger">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary me-2">
+      {{ isEditMode ? 'Save Changes' : 'Add Game' }}
+    </button>
+
+    <a routerLink="/games" class="btn btn-secondary">
+      Cancel
+    </a>
+
+  </form>
+</div>
